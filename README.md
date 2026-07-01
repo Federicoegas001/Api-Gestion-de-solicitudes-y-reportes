@@ -20,6 +20,14 @@ venv\Scripts\Activate.ps1
 python -m uvicorn app.main:app --reload --port 8080
 ```
 
+### 3. (Opcional) Cargar datos de prueba
+
+```bash
+python seed.py
+```
+
+Carga consultores, administradores y solicitudes de ejemplo. Los `id_cliente`/`id_plan` de ejemplo (1, 2, 3) asumen que la API del Equipo 1 ya corrió su propio `seed.py` (clientes y planes se consultan en vivo ahí, no se guardan en esta base).
+
 La API queda disponible en `http://127.0.0.1:8080`.
 
 La documentación interactiva (Swagger) está en `http://127.0.0.1:8080/docs`.
@@ -104,11 +112,13 @@ Crea una nueva solicitud. El `id_cliente` debe existir en el sistema del Equipo 
   "prioridad": "Media",
   "fecha_creacion": "2026-06-27T21:14:04",
   "fecha_resolucion": null,
-  "tiempo_estimado_resolucion": 48,
+  "tiempo_estimado_resolucion": 4,
   "tiempo_real_resolucion": null,
   "id_consultor": null
 }
 ```
+
+> El `tiempo_estimado_resolucion` se calcula según el **plan actual** del cliente (no el plan solicitado en el upgrade). El cliente 3 del seed del Equipo 1 tiene plan Premium (SLA 4hs), por eso da 4 y no 48.
 
 **Errores posibles:**
 - `400` — El `id_cliente` no existe en el sistema
